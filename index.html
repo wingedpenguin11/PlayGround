@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CURSED CLASH — Tokyo After Dark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topline"><a class="brand" href="#" aria-label="Cursed Clash home"><span class="brand-mark">呪</span> CURSED<span class="brand-light">CLASH</span></a><div class="top-meta"><span class="live-dot"></span> TOKYO, 02:17 AM <span class="meta-divider">/</span> SECTOR 04</div><button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">◖♪◗ <span>SOUND ON</span></button></header>
+    <section class="game-frame" aria-label="Cursed Clash fighting game">
+      <canvas id="game" width="1280" height="720" aria-label="2D anime fighting game arena"></canvas>
+      <div class="frame-grain"></div>
+      <section class="menu-screen" id="menuScreen">
+        <div class="menu-left">
+          <div class="eyebrow"><span class="slash"></span> THE CURSED NIGHT BEGINS</div>
+          <h1>CURSED<br><span>CLASH</span><sup>™</sup></h1>
+          <p class="intro">Two sorcerers. One city after dark.<br>Make every cursed energy count.</p>
+          <div class="mode-heading">SELECT YOUR BATTLE <span>01 — 03</span></div>
+          <div class="mode-list" role="group" aria-label="Game mode">
+            <button class="mode-option selected" data-mode="cpu"><span class="mode-icon">◈</span><span><b>VS. CURSED SPIRIT</b><small>YOU VS. CPU</small></span><i>↗</i></button>
+            <button class="mode-option" data-mode="local"><span class="mode-icon">✣</span><span><b>DUEL WITH A FRIEND</b><small>LOCAL 2 PLAYER</small></span><i>↗</i></button>
+          </div>
+          <div class="difficulty-row" id="difficultyRow"><span>SPIRIT LEVEL</span><div class="difficulty-options"><button class="difficulty selected" data-difficulty="rookie">ROOKIE</button><button class="difficulty" data-difficulty="grade1">GRADE 1</button><button class="difficulty" data-difficulty="special">SPECIAL</button></div></div>
+          <div class="fighter-pick-row"><button class="fighter-pick" id="pickP1" aria-label="Change your character"><span>YOU</span><b>GOJO</b><i>↻</i></button><div class="pick-vs">VS</div><button class="fighter-pick rival-pick" id="pickP2" aria-label="Change rival character"><span>RIVAL</span><b>ITADORI</b><i>↻</i></button></div>
+          <button class="start-button" id="startButton"><span>ENTER THE VEIL</span><b>→</b></button>
+          <div class="menu-foot"><span>◆ 2 CHARACTERS // 1 ARENA</span><span>VER. 01.04</span></div>
+        </div>
+        <div class="menu-art">
+          <div class="art-stamp">呪術<br>廻戦</div>
+          <div class="vertical-copy">TOKYO IS NOT SAFE TONIGHT</div>
+          <div class="art-scanline"></div>
+          <div class="character-illustration gojo-illustration"><div class="illustration-hair"></div><div class="illustration-head"><div class="blindfold"></div></div><div class="illustration-coat"></div><div class="illustration-arm"></div></div>
+          <div class="character-illustration yuji-illustration"><div class="illustration-hair"></div><div class="illustration-head"><div class="eye-line"></div></div><div class="illustration-coat"></div><div class="illustration-arm"></div></div>
+          <div class="burst burst-one">領域<br>展開</div><div class="burst burst-two"></div>
+          <div class="art-caption"><span>呪いを祓え。</span><b>EXORCISE THE NIGHT.</b></div>
+          <div class="art-number">01<span>/</span>04</div>
+          <div class="ink-splash"></div>
+        </div>
+      </section>
+      <section class="battle-hud hidden" id="battleHud">
+        <div class="fighter-hud left-hud"><div class="fighter-name"><span class="player-tag">P1</span><span id="nameP1">SATORU GOJO</span></div><div class="health-track"><div class="health-fill" id="healthP1"></div></div><div class="energy-track"><div class="energy-fill" id="energyP1"></div></div><div class="hud-caption">THE HONORED ONE <span>◈◈◈</span></div></div>
+        <div class="round-readout"><div>BEST OF ONE</div><div class="timer" id="timer">60</div><div class="round-label">TOKYO • NIGHT</div></div>
+        <div class="fighter-hud right-hud"><div class="fighter-name"><span id="nameP2">YUJI ITADORI</span><span class="player-tag">P2</span></div><div class="health-track"><div class="health-fill" id="healthP2"></div></div><div class="energy-track"><div class="energy-fill" id="energyP2"></div></div><div class="hud-caption"><span>◈◈◈</span> VESSEL OF SUKUNA</div></div>
+        <div class="controls-hint" id="controlsHint"><b>MOVE</b> A / D <span>·</span> <b>JUMP</b> W <span>·</span> <b>STRIKE</b> F <span>·</span> <b>CURSED TECHNIQUE</b> G</div>
+        <button class="quit-button" id="quitButton">← QUIT</button>
+      </section>
+      <div class="fight-overlay hidden" id="fightOverlay"><div class="overlay-kicker">CURSED CLASH • TOKYO</div><h2 id="overlayTitle">FIGHT!</h2><p id="overlaySubtitle">The veil is sealed. Begin.</p><button id="rematchButton">FIGHT AGAIN <span>↗</span></button><button id="backToMenuButton">BACK TO MENU</button></div>
+      <div class="touch-controls hidden" id="touchControls">
+        <div class="touch-move"><button data-key="a">◀</button><button data-key="w">▲</button><button data-key="d">▶</button></div>
+        <div class="touch-actions"><button data-action="hit">HIT</button><button data-action="special">TECHNIQUE</button></div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </section>
+    <footer class="bottomline"><span>⚡ REAL-TIME CURSED ENERGY COMBAT</span><span class="footer-center">AN ORIGINAL FAN-MADE FIGHTING EXPERIENCE</span><span>16:9 <i>◆</i> KEYBOARD / TOUCH READY</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
